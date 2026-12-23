@@ -49,6 +49,8 @@
   #hud-layer { 
       position: fixed; inset: 0; z-index: 10; pointer-events: none; 
       transition: opacity 0.2s; display: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
   }
 
   .touch-group {
@@ -415,7 +417,7 @@
         ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].forEach(k => updateKey(k, newKeys.has(k)));
     }
 
-    dpadZone.addEventListener('touchstart', e => processDpad(e.touches[0].clientX, e.touches[0].clientY), {passive:false});
+    dpadZone.addEventListener('touchstart', e => { e.preventDefault(); processDpad(e.touches[0].clientX, e.touches[0].clientY); }, {passive:false});
     dpadZone.addEventListener('touchmove', e => { e.preventDefault(); processDpad(e.touches[0].clientX, e.touches[0].clientY); }, {passive:false});
     dpadZone.addEventListener('touchend', () => ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].forEach(k => updateKey(k, false)));
 
